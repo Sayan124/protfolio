@@ -63,6 +63,14 @@
   );
 }
 
+.cinematic-dark-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.5);
+}
+
 /* Loading badge */
 .cinematic-loading-badge {
   position: absolute;
@@ -313,8 +321,8 @@
 
 .about-split-layout {
   display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: clamp(36px, 6vw, 84px);
+  grid-template-columns: 1fr;
+  gap: 16px;
   align-items: center;
   pointer-events: auto;
 }

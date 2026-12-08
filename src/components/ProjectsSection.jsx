@@ -174,7 +174,7 @@ function ProjectCardItem({ project }) {
       <div className="project-card-body">
         <div className="project-top-meta">
           <span className="project-category-badge">{project.category}</span>
-          <span className="project-badge-tag">{project.badge}</span>
+          {/* <span className="project-badge-tag">{project.badge}</span> */}
         </div>
 
         <h3 className="project-name">{project.name}</h3>
@@ -264,7 +264,7 @@ export function ProjectsSection() {
         </header>
 
         {/* Filter and Search Bar */}
-        <div className="projects-controls">
+        {/* <div className="projects-controls">
           <div className="category-filters" role="tablist" aria-label="Project categories">
             {categories.map((category) => (
               <button
@@ -303,7 +303,7 @@ export function ProjectsSection() {
               </button>
             )}
           </div>
-        </div>
+        </div> */}
 
         {/* Projects Grid */}
         <div className="projects-grid">
@@ -312,7 +312,7 @@ export function ProjectsSection() {
           ))}
         </div>
 
-        {filteredProjects.length === 0 && (
+        {/* {filteredProjects.length === 0 && (
           <div className="empty-projects-state">
             <Filter size={24} />
             <p>No projects found matching your filter criteria.</p>
@@ -326,7 +326,7 @@ export function ProjectsSection() {
               Reset Filters
             </button>
           </div>
-        )}
+        )} */}
       </div>
     </section>
   )

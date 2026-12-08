@@ -78,7 +78,7 @@ export default function App() {
       let targetProgress = 0
       if (stageIndex === 0) targetProgress = 0.0
       else if (stageIndex === 1) targetProgress = 0.35 // Stage 2: About Me
-      else if (stageIndex === 2) targetProgress = 0.63 // Stage 3: Education
+      else if (stageIndex === 2) targetProgress = 0.59 // Stage 3: Education
       else if (stageIndex === 3) targetProgress = 0.90 // Stage 4: Future Goals
 
       const targetY = scrollDist * targetProgress

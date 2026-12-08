@@ -32,32 +32,32 @@ export function CinematicCanvas({ onStageChange, reducedMotion = false }) {
     future: 0,
   })
 
-  // Listen to cursor movement for interactive 3D parallax
-  useEffect(() => {
-    if (reducedMotion) return
-    const isFinePointer = window.matchMedia('(pointer: fine)').matches
-    if (!isFinePointer) return
+  // // Listen to cursor movement for interactive 3D parallax
+  // useEffect(() => {
+  //   if (reducedMotion) return
+  //   const isFinePointer = window.matchMedia('(pointer: fine)').matches
+  //   if (!isFinePointer) return
 
-    const onMouseMove = (e) => {
-      // Map cursor coordinates from center of screen to normalized range [-1, 1]
-      const normX = (e.clientX / window.innerWidth - 0.5) * 2
-      const normY = (e.clientY / window.innerHeight - 0.5) * 2
-      mouseTargetRef.current = { x: normX, y: normY }
-    }
+  //   const onMouseMove = (e) => {
+  //     // Map cursor coordinates from center of screen to normalized range [-1, 1]
+  //     const normX = (e.clientX / window.innerWidth - 0.5) * 2
+  //     const normY = (e.clientY / window.innerHeight - 0.5) * 2
+  //     mouseTargetRef.current = { x: normX, y: normY }
+  //   }
 
-    const onMouseLeave = () => {
-      // Smoothly return to center when cursor exits viewport
-      mouseTargetRef.current = { x: 0, y: 0 }
-    }
+  //   const onMouseLeave = () => {
+  //     // Smoothly return to center when cursor exits viewport
+  //     mouseTargetRef.current = { x: 0, y: 0 }
+  //   }
 
-    window.addEventListener('mousemove', onMouseMove, { passive: true })
-    document.addEventListener('mouseleave', onMouseLeave)
+  //   window.addEventListener('mousemove', onMouseMove, { passive: true })
+  //   document.addEventListener('mouseleave', onMouseLeave)
 
-    return () => {
-      window.removeEventListener('mousemove', onMouseMove)
-      document.removeEventListener('mouseleave', onMouseLeave)
-    }
-  }, [reducedMotion])
+  //   return () => {
+  //     window.removeEventListener('mousemove', onMouseMove)
+  //     document.removeEventListener('mouseleave', onMouseLeave)
+  //   }
+  // }, [reducedMotion])
 
   // Draw a frame onto the canvas with object-fit: cover math
   const renderFrame = useCallback((frameIdx) => {
@@ -330,6 +330,7 @@ export function CinematicCanvas({ onStageChange, reducedMotion = false }) {
 
         {/* Ambient subtle vignette & gradients */}
         <div className="cinematic-vignette" aria-hidden="true" />
+        <div className="cinematic-dark-overlay" aria-hidden="true" />
 
         {/* Discreet loading indicator if frames are being buffered */}
         {!initialFrameReady && (
@@ -535,10 +536,10 @@ export function CinematicCanvas({ onStageChange, reducedMotion = false }) {
           </div>
 
           <div className="cinematic-complete-banner">
-            <div className="complete-indicator">
+            {/* <div className="complete-indicator">
               <span className="complete-dot" />
               <span>CINEMATIC JOURNEY COMPLETE</span>
-            </div>
+            </div> */}
             <p className="scroll-next-hint">
               Continue scrolling to explore all projects below ↓
             </p>

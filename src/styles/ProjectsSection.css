@@ -54,7 +54,7 @@
    FILTER & SEARCH CONTROLS
    ================================================== */
 
-.projects-controls {
+/* .projects-controls {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -154,7 +154,7 @@
   font-size: 16px;
   cursor: pointer;
   padding: 0 4px;
-}
+} */
 
 /* ==================================================
    PROJECTS GRID & CARDS
@@ -442,15 +442,15 @@
   margin-bottom: 10px;
 }
 
-.project-category-badge {
+/* .project-category-badge {
   font-size: 10px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: #ae86ff;
-}
+} */
 
-.project-badge-tag {
+/* .project-badge-tag {
   font-size: 9px;
   font-weight: 700;
   padding: 3px 8px;
@@ -458,7 +458,7 @@
   background: rgba(140, 160, 240, 0.12);
   color: #cad5ee;
   letter-spacing: 0.04em;
-}
+} */
 
 .project-name {
   font-size: 18px;

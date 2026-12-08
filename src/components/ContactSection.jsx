@@ -158,7 +158,7 @@ export function ContactSection() {
                   href={`mailto:${portfolioData.email}`}
                   className="btn-mailto"
                 >
-                  <span>Send Direct Email</span>
+                  <span>Send Email</span>
                   <ArrowUpRight size={14} />
                 </a>
               </div>

@@ -78,7 +78,7 @@ export const portfolioData = {
     },
     {
       id: 'coder-decoder',
-      name: 'CODER-DECODER',
+      name: 'Coder-Decoder',
       category: 'Security & Tools',
       description: 'Cryptographic cipher utility that encodes plaintext messages into obfuscated secret ciphers and reverses them with custom decoding logic.',
       technologies: ['Python', 'Cryptography', 'Algorithms', 'CLI Tool', 'String Manipulation'],
@@ -122,7 +122,7 @@ export const portfolioData = {
     },
     {
       id: 'cinematic-portfolio',
-      name: 'Cinematic Story Portfolio',
+      name: 'Portfolio',
       category: 'Creative Coding',
       description: 'Six-stage cinematic interactive portfolio featuring a 300-frame pre-rendered canvas scrub journey and a clean dark project directory.',
       technologies: ['React 19', 'HTML5 Canvas', 'Vite', 'Framer Motion', 'Modern CSS'],
