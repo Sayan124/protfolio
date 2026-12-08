@@ -280,7 +280,7 @@ export function ContactSection() {
         <footer className="portfolio-footer">
           <div className="footer-left">
             <button onClick={scrollToTop} className="footer-brand" aria-label="Go to top">
-              SN<span>.</span>
+              S <span>N</span>
             </button>
             <p className="footer-copy">
               © 2026 Sayan Nandi · Durgapur, India. Built with React & HTML5 Canvas.
