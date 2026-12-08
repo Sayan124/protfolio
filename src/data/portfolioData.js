@@ -65,17 +65,17 @@ export const portfolioData = {
     }
   ],
   projects: [
-    {
-      id: 'binance-bot',
-      name: 'Binance Trading Bot',
-      category: 'Python & Automation',
-      description: 'An automated cryptocurrency trading bot engineered for the Binance platform that manages trades, monitors prices, and executes rule-based strategies.',
-      technologies: ['Python', 'Binance API', 'Automation', 'WebSockets', 'Trading Bot'],
-      github: 'https://github.com/Sayan124/Binance-bot',
-      demo: '',
-      featured: true,
-      badge: 'Automation'
-    },
+    // {
+    //   id: 'binance-bot',
+    //   name: 'Binance Trading Bot',
+    //   category: 'Python & Automation',
+    //   description: 'An automated cryptocurrency trading bot engineered for the Binance platform that manages trades, monitors prices, and executes rule-based strategies.',
+    //   technologies: ['Python', 'Binance API', 'Automation', 'WebSockets', 'Trading Bot'],
+    //   github: 'https://github.com/Sayan124/Binance-bot',
+    //   demo: '',
+    //   featured: true,
+    //   badge: 'Automation'
+    // },
     {
       id: 'coder-decoder',
       name: 'Coder-Decoder',
