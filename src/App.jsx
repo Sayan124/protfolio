@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { CinematicCanvas } from './components/CinematicCanvas.jsx'
 import { ProjectsSection } from './components/ProjectsSection.jsx'
 import { ContactSection } from './components/ContactSection.jsx'
-import Snowfall from 'react-snowfall'
+import { SnowfallOverlay } from './components/SnowfallOverlay.jsx'
 import { Navbar } from './components/Navbar.jsx'
 import './styles/App.css'
 
@@ -98,19 +98,12 @@ export default function App() {
     <div className="portfolio-app-root">
       {/* Subtle Ambient Snowfall Overlay */}
       {!reducedMotion && (
-        <Snowfall
+        <SnowfallOverlay
           color="rgba(225, 236, 255, 0.72)"
-          snowflakeCount={55}
+          snowflakeCount={65}
           radius={[0.8, 2.5]}
-          speed={[0.4, 1.4]}
+          speed={[0.55, 1.55]}
           wind={[-0.3, 0.6]}
-          style={{
-            position: 'fixed',
-            width: '100vw',
-            height: '100vh',
-            zIndex: 500,
-            pointerEvents: 'none',
-          }}
         />
       )}
 
