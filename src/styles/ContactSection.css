@@ -64,6 +64,7 @@
   color: #86efac;
   font-size: 11px;
   font-weight: 600;
+  line-height: 1.35;
 }
 
 .avail-pulse {
@@ -155,6 +156,9 @@
 .btn-copy {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 130px;
   gap: 8px;
   height: 40px;
   padding: 0 16px;
@@ -183,6 +187,9 @@
 .btn-mailto {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 130px;
   gap: 8px;
   height: 40px;
   padding: 0 16px;

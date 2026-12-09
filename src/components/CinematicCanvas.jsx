@@ -388,7 +388,7 @@ export function CinematicCanvas({ onStageChange, reducedMotion = false }) {
               <div className="scroll-pill-mouse">
                 <span className="scroll-wheel" />
               </div>
-              <span>SCROLL TO MOVE THROUGH THE FILM</span>
+              <span>Scroll to explore</span>
             </div>
           </div>
         </div>

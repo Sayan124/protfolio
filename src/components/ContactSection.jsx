@@ -289,7 +289,7 @@ export function ContactSection() {
 
           <div className="footer-right">
             <button onClick={scrollToTop} className="btn-back-to-top">
-              <span>Back to the Beginning</span>
+              <span>Back to top</span>
               <ArrowUp size={14} />
             </button>
           </div>

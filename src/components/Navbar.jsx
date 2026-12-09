@@ -1,9 +1,18 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { STAGES } from '../data/stages.js'
 import '../styles/Navbar.css'
 
 export function Navbar({ activeStage, onSelectStage }) {
   const [menuOpen, setMenuOpen] = useState(false)
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [menuOpen])
 
   const handleStageClick = (stageIndex) => {
     onSelectStage(stageIndex)
@@ -43,6 +52,7 @@ export function Navbar({ activeStage, onSelectStage }) {
           <button
             className={`menu-toggle-lines ${menuOpen ? 'open' : ''}`}
             onClick={() => setMenuOpen(!menuOpen)}
+            aria-expanded={menuOpen}
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           >
             <span className="menu-line line-long" />
@@ -51,22 +61,43 @@ export function Navbar({ activeStage, onSelectStage }) {
         </div>
       </nav>
 
-      {/* Dropdown Menu */}
+      {/* Mobile 60% Blurred Glassy Backdrop + 40% Right-Side Drawer Menu */}
       {menuOpen && (
-        <div className="mobile-dropdown-menu">
-          <div className="mobile-stages-grid">
-            {STAGES.map((stage) => (
-              <button
-                key={stage.id}
-                className={`mobile-stage-btn ${activeStage === stage.index ? 'active' : ''}`}
-                onClick={() => handleStageClick(stage.index)}
-              >
-                <span className="mobile-stage-label">{stage.label}</span>
-                {activeStage === stage.index && <span className="mobile-active-dot" />}
-              </button>
-            ))}
+        <>
+          <div
+            className="mobile-menu-backdrop"
+            onClick={() => setMenuOpen(false)}
+            aria-hidden="true"
+          />
+          <div className="mobile-dropdown-menu" role="dialog" aria-label="Navigation menu">
+            <div className="mobile-drawer-header">
+              <span className="mobile-drawer-title">Menu</span>
+            </div>
+            <div className="mobile-drawer-divider" aria-hidden="true" />
+
+            <div className="mobile-stages-grid">
+              {STAGES.map((stage) => (
+                <button
+                  key={stage.id}
+                  className={`mobile-stage-btn ${activeStage === stage.index ? 'active' : ''}`}
+                  onClick={() => handleStageClick(stage.index)}
+                >
+                  <span className="mobile-stage-text">
+                    <span className="mobile-stage-num">
+                      {String(stage.index + 1).padStart(2, '0')}
+                    </span>
+                    <span className="mobile-stage-label">{stage.label}</span>
+                  </span>
+                  {activeStage === stage.index && <span className="mobile-active-dot" />}
+                </button>
+              ))}
+            </div>
+
+            <div className="mobile-drawer-footer">
+              <span>Sayan Nandi</span>
+            </div>
           </div>
-        </div>
+        </>
       )}
     </header>
   )

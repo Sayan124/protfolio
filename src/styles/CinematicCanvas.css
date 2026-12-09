@@ -310,12 +310,11 @@
    ================================================== */
 
 .about-overlay {
-  left: max(6vw, calc((100vw - 1280px) / 2));
-  right: max(6vw, calc((100vw - 1280px) / 2));
+  left: max(7vw, calc((100vw - 1280px) / 2));
+  right: auto;
   top: 50%;
   transform: translateY(-50%);
-  width: auto;
-  max-width: 1280px;
+  width: min(540px, 44vw);
   pointer-events: none;
 }
 
@@ -323,16 +322,16 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 16px;
-  align-items: center;
+  align-items: start;
   pointer-events: auto;
 }
 
 .about-heading-side {
-  max-width: 480px;
+  max-width: 100%;
 }
 
 .about-content-side {
-  max-width: 580px;
+  max-width: 100%;
 }
 
 .about-bio-paragraphs {
@@ -381,6 +380,8 @@
 .stat-value {
   display: block;
   font-size: 13px;
+  line-height: 1.3;
+  overflow-wrap: break-word;
   color: #ffffff;
   font-weight: 700;
 }
@@ -552,13 +553,13 @@
 }
 
 .peak-goal-2 {
-  left: 65.5%;
-  top: 43%;
+  left: 61.5%;
+  top: 40%;
 }
 
 .peak-goal-3 {
-    left: 79.4%;
-    top: 48%;
+  left: 82.5%;
+  top: 50%;
 }
 
 /* Mountain peak locator beacon pointing downwards to the summit */
@@ -855,7 +856,7 @@
     height: 380vh;
   }
 
-  /* Center all overlays at bottom for mobile screen with transparent background */
+  /* Anchor overlays cleanly at bottom on mobile screens */
   .intro-overlay,
   .about-overlay,
   .education-overlay,
@@ -864,8 +865,8 @@
     right: 16px;
     width: auto;
     max-width: none;
-    top: 50%;
-    bottom: 34px;
+    top: auto;
+    bottom: 32px;
     transform: none;
   }
 

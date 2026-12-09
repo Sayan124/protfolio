@@ -259,7 +259,7 @@ export function ProjectsSection() {
             Featured <em>Projects</em>
           </h2>
           <p className="projects-main-subtitle">
-            A comprehensive showcase of automated software, web applications, and developer utilities built by Sayan.
+            A comprehensive showcase of automated software, web applications, and developer utilities I have built.
           </p>
         </header>
 

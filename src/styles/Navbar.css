@@ -109,7 +109,7 @@
   border: none;
   padding: 8px 0;
   cursor: pointer;
-  display: flex;
+  display: none;
   flex-direction: column;
   align-items: flex-end;
   justify-content: center;
@@ -204,6 +204,23 @@
   color: #ffffff;
 }
 
+/* Mobile-only drawer elements hidden on desktop */
+.mobile-menu-backdrop,
+.mobile-drawer-header,
+.mobile-drawer-divider,
+.mobile-drawer-footer,
+.mobile-stage-num {
+  display: none;
+}
+
+.mobile-stage-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
 .mobile-stage-label {
   font-size: 11px;
   font-weight: 600;
@@ -217,10 +234,31 @@
   border-radius: 50%;
   background: #a879ff;
   box-shadow: 0 0 8px #a879ff;
+  flex-shrink: 0;
+}
+
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drawerSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 /* ==================================================
-   RESPONSIVE BREAKPOINTS
+   RESPONSIVE BREAKPOINTS (MOBILE DRAWER: 40% MENU / 60% BLURRED GLASS)
    ================================================== */
 
 @media (max-width: 900px) {
@@ -228,11 +266,152 @@
     display: none;
   }
 
+  .menu-toggle-lines {
+    display: flex;
+  }
+
   .navbar-container {
     padding: 16px 20px;
   }
 
+  .navbar-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .mobile-menu-backdrop {
+    display: block;
+    pointer-events: auto;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 60vw;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(7, 10, 22, 0.36) 0%,
+      rgba(12, 16, 36, 0.56) 100%
+    );
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    animation: backdropFadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
   .mobile-dropdown-menu {
-    right: 20px;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    width: 40vw;
+    height: 100vh;
+    height: 100dvh;
+    padding: 16px 10px 24px;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 14, 32, 0.94) 0%,
+      rgba(7, 10, 22, 0.97) 100%
+    );
+    border: none;
+    border-left: 1px solid rgba(168, 121, 255, 0.32);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: -12px 0 36px rgba(0, 0, 0, 0.65);
+    overflow-y: auto;
+    animation: drawerSlideIn 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .mobile-drawer-header {
+    display: flex;
+    align-items: center;
+    height: 24px;
+    padding: 0 6px;
+    flex-shrink: 0;
+  }
+
+  .mobile-drawer-title {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(168, 121, 255, 0.88);
+  }
+
+  .mobile-drawer-divider {
+    display: block;
+    width: 100%;
+    height: 1px;
+    margin-top: 14px;
+    background: rgba(255, 255, 255, 0.08);
+    flex-shrink: 0;
+  }
+
+  .mobile-stages-grid {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(18px, 3.8vh, 36px) 0;
+    gap: 0;
+  }
+
+  .mobile-stage-btn {
+    width: 100%;
+    padding: clamp(8px, 1.4vh, 13px) 8px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+  }
+
+  .mobile-stage-btn.active {
+    background: rgba(168, 121, 255, 0.14);
+    border-color: rgba(168, 121, 255, 0.35);
+    color: #ffffff;
+  }
+
+  .mobile-stage-num {
+    display: block;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: rgba(168, 121, 255, 0.58);
+  }
+
+  .mobile-stage-btn.active .mobile-stage-num {
+    color: #68d5e8;
+  }
+
+  .mobile-stage-label {
+    font-size: clamp(9.5px, 2.6vw, 11.5px);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .mobile-stage-btn.active .mobile-stage-label {
+    font-weight: 700;
+  }
+
+  .mobile-active-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .mobile-drawer-footer {
+    display: flex;
+    justify-content: center;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 8.5px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(143, 160, 196, 0.7);
+    flex-shrink: 0;
   }
 }
