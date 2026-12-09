@@ -10,7 +10,7 @@ function getFrameSrc(index) {
   return `/frames/ezgif-frame-${padded}.jpg`
 }
 
-export function CinematicCanvas({ onStageChange, reducedMotion = false }) {
+export function CinematicCanvas({ onStageChange, onSelectStage, reducedMotion = false }) {
   const containerRef = useRef(null)
   const canvasRef = useRef(null)
   const world3dRef = useRef(null)
@@ -331,6 +331,7 @@ export function CinematicCanvas({ onStageChange, reducedMotion = false }) {
         {/* Ambient subtle vignette & gradients */}
         <div className="cinematic-vignette" aria-hidden="true" />
         <div className="cinematic-dark-overlay" aria-hidden="true" />
+        </div>
 
         {/* Discreet loading indicator if frames are being buffered */}
         {!initialFrameReady && (
@@ -362,21 +363,28 @@ export function CinematicCanvas({ onStageChange, reducedMotion = false }) {
             <p className="intro-bio">{portfolioData.introduction}</p>
 
             <div className="intro-actions">
-              <a
-                href="#stage-about"
+              <button
+                type="button"
                 className="btn-primary"
-                onClick={(e) => {
-                  e.preventDefault()
+                onClick={() => {
+                  if (onSelectStage) {
+                    onSelectStage(1)
+                    return
+                  }
                   const container = containerRef.current
                   if (container) {
                     const scrollDist = container.offsetHeight - window.innerHeight
-                    window.scrollTo({ top: scrollDist * 0.35, behavior: 'smooth' })
+                    const containerTop = container.getBoundingClientRect().top + window.scrollY
+                    window.scrollTo({
+                      top: containerTop + Math.max(0, scrollDist) * 0.35,
+                      behavior: reducedMotion ? 'auto' : 'smooth',
+                    })
                   }
                 }}
               >
                 <span>Explore My Journey</span>
                 <ArrowDown size={14} />
-              </a>
+              </button>
 
               <a href={`mailto:${portfolioData.email}`} className="btn-secondary">
                 <span>Let’s Connect</span>
@@ -544,7 +552,6 @@ export function CinematicCanvas({ onStageChange, reducedMotion = false }) {
               Continue scrolling to explore all projects below ↓
             </p>
           </div>
-        </div>
         </div>
       </div>
     </section>

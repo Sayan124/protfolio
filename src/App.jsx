@@ -117,6 +117,7 @@ export default function App() {
           (Pre-rendered 300-frame sequence on 2D canvas with scroll-scrubbing) */}
       <CinematicCanvas
         onStageChange={handleCinematicStageChange}
+        onSelectStage={handleSelectStage}
         reducedMotion={reducedMotion}
       />
 
